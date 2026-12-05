@@ -4,7 +4,7 @@ package resigate.resigate.domain
  * Признаки самого письма (заголовки, отправитель). Создаются только при проверке через почтовый шлюз.
  * Ссылки из письма проверяются отдельно через [UrlTraits], [ContentTraits] и [AsuTpProfileTraits].
  */
-sealed class EmailTraits (val sender: String, val senderDomain: String) {
+sealed class EmailTraits(val sender: String, val senderDomain: String) {
 
     /**
      * Письмо подаётся как внутреннее (отображаемое имя совпадает с сотрудником или подразделением,

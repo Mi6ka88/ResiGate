@@ -2,62 +2,36 @@ package resigate.resigate.domain
 
 import java.time.LocalDate
 
-sealed class UrlTraits (val url:String, val domain:String) {
-    class NoHttps(
-        url: String,
-        domain: String
-    ) : UrlTraits(url, domain)
 
-    class ExcessiveLength(
-        url: String,
-        domain: String,
+sealed interface UrlTraits {
+    data object NoHttps : UrlTraits
+
+    data class ExcessiveLength(
         val length: Int
-    ) : UrlTraits(url, domain)
+    ) : UrlTraits
 
-    class TooManySubdomains(
-        url: String,
-        domain: String,
+    data class TooManySubdomains(
         val count: Int
-    ) : UrlTraits(url, domain)
+    ) : UrlTraits
 
-    class IpAddressAsHost(
-        url: String,
-        domain: String
-    ) : UrlTraits(url, domain)
+    data object IpAddressAsHost : UrlTraits
 
-    class UserInfoInUrl(
-        url: String,
-        domain: String,
+    data class UserInfoInUrl(
         val userInfo: String
-    ) : UrlTraits(url, domain)
+    ) : UrlTraits
 
-    class SuspiciousKeywords(
-        url: String,
-        domain: String,
-        val keywords: List<String>
-    ) : UrlTraits(url, domain)
+    data object PunycodeDomain : UrlTraits
 
-    class PunycodeDomain(
-        url: String,
-        domain: String
-    ) : UrlTraits(url, domain)
-
-    class LookalikeDomain(
-        url: String,
-        domain: String,
+    data class LookalikeDomain(
         val trustedDomain: String,
         val distance: Int
-    ) : UrlTraits(url, domain)
+    ) : UrlTraits
 
-    class NonStandardPort(
-        url: String,
-        domain: String,
+    data class NonStandardPort(
         val port: Int
-    ) : UrlTraits(url, domain)
+    ) : UrlTraits
 
-    class DomainAge(
-        url: String,
-        domain: String,
+    data class DomainAge(
         val age: LocalDate
-    ) : UrlTraits(url, domain)
+    ) : UrlTraits
 }

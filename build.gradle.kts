@@ -1,9 +1,9 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
-    id("org.springframework.boot") version "4.2.0"
-    id("io.spring.dependency-management") version "1.1.7"
-    kotlin("plugin.jpa") version "2.4.21"
+    kotlin(Plugins.kotlinJvm) version Versions.kotlin
+    kotlin(Plugins.kotlinSpring) version Versions.kotlin
+    id(Plugins.springBoot) version Versions.springBoot
+    id(Plugins.springDependencyManagement) version Versions.springDependencyManagement
+    kotlin(Plugins.kotlinJpa) version Versions.kotlin
 }
 
 group = "ResiGate"
@@ -12,7 +12,7 @@ description = "ResiGate"
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(Versions.java)
     }
 }
 
@@ -21,13 +21,15 @@ repositories {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("io.arrow-kt:arrow-core:2.2.2.1")
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-    runtimeOnly("org.postgresql:postgresql")
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation(Libs.springBootDataJpaStarter)
+    implementation(Libs.arrowCore)
+    implementation(Libs.kotlinReflect)
+    implementation(Libs.jsoup)
+    implementation(Libs.kotlinLogging)
+    runtimeOnly(Libs.postgresqlDriver)
+    testImplementation(Libs.springBootDataJpaTestStarter)
+    testImplementation(Libs.kotlinTestJunit5)
+    testRuntimeOnly(Libs.junitPlatformLauncher)
 }
 
 kotlin {

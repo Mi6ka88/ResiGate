@@ -4,9 +4,6 @@ import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
-import org.springframework.data.jpa.repository.JpaRepository
-import org.springframework.data.jpa.repository.Query
-import org.springframework.stereotype.Repository
 
 @Suppress("LongParameterList")
 @Entity
@@ -18,6 +15,4 @@ class UrlEntity(
     var suspiciousKeywords: List<String>
 )
 
-interface UrlTraitsRepository: JpaRepository<UrlEntity, Long>{
-    fun findFirstByOrderByIdAsc(): UrlEntity?
-}
+interface UrlSettingsRepository : SettingsRepository<UrlEntity>

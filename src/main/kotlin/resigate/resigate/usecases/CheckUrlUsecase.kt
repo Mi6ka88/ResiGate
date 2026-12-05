@@ -1,16 +1,16 @@
 package resigate.resigate.usecases
 
 import arrow.core.Either
-import resigate.resigate.domain.UrlTraits
+import resigate.resigate.domain.UrlCheckResult
 
 interface CheckUrlUseCase {
-    fun execute(request: Request): Either<Error, List<UrlTraits>>
+    fun execute(request: Request): Either<UrlCheckError, UrlCheckResult>
 
     data class Request(val url: String)
+}
 
-    sealed class Error {
-        object BlankUrl : Error()
-        class InvalidUrl(val url: String) : Error()
-        object SettingsNotConfigured : Error()
-    }
+sealed class UrlCheckError {
+    object BlankUrl : UrlCheckError()
+    class InvalidUrl(val url: String) : UrlCheckError()
+    object SettingsNotConfigured : UrlCheckError()
 }
